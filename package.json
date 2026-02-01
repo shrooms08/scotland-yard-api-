@@ -1,0 +1,25 @@
+{
+  "name": "scotland-yard-api",
+  "version": "1.0.0",
+  "description": "REST API server for Scotland Yard Solana game",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "TEST_MODE=true node --watch server.js",
+    "dev:hackathon": "HACKATHON_DEMO=true node --watch server.js"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@inco/solana-sdk": "^0.0.2",
+    "@noble/curves": "^1.4.2",
+    "@solana/web3.js": "^1.95.8",
+    "bs58": "^4.0.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0"
+  }
+}

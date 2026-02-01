@@ -1,0 +1,771 @@
+{
+	"info": {
+		"_postman_id": "scotland-yard-api-collection",
+		"name": "Scotland Yard API",
+		"description": "REST API collection for Scotland Yard Solana game. All endpoints interact with the Solana blockchain program.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/health",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"health"
+					]
+				},
+				"description": "Health check endpoint to verify the API server is running and get cluster information."
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"status\": \"ok\",\n    \"cluster\": \"devnet\",\n    \"program_id\": \"CDCd6YhgMBQtKvaUvD2HB9hAGKxJeWMr9AvQmsjYsKok\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Game Management",
+			"item": [
+				{
+					"name": "Create Game",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"wallet\": \"YOUR_MR_X_WALLET_PUBKEY\",\n    \"encrypted_position\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13],\n    \"max_detectives\": 3,\n    \"max_rounds\": 24\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/game/create",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"game",
+								"create"
+							]
+						},
+						"description": "Create a new game as Mr. X. The encrypted_position is a 32-byte array representing the encrypted starting position (using Inco Lightning in production).\n\n**Parameters:**\n- `wallet` (string, required): Mr. X's wallet public key\n- `encrypted_position` (array[32], required): Encrypted position as 32 bytes\n- `max_detectives` (number, optional): Maximum number of detectives (2-3, default: 3)\n- `max_rounds` (number, optional): Maximum rounds before Mr. X wins (default: 24)"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"wallet\": \"YOUR_MR_X_WALLET_PUBKEY\",\n    \"encrypted_position\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13],\n    \"max_detectives\": 3,\n    \"max_rounds\": 24\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/api/game/create",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"game",
+										"create"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"body": "{\n    \"game_id\": \"1737923456789\",\n    \"game_pda\": \"GAME_STATE_PDA_ADDRESS\",\n    \"transaction\": \"TRANSACTION_SIGNATURE\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Join Game",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"game_pda\": \"GAME_STATE_PDA_ADDRESS\",\n    \"wallet\": \"YOUR_DETECTIVE_WALLET_PUBKEY\",\n    \"starting_position\": 26\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/game/join",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"game",
+								"join"
+							]
+						},
+						"description": "Join a game as a detective. The starting_position is a node ID (1-199) on the Scotland Yard board.\n\n**Parameters:**\n- `game_pda` (string, required): Game state PDA address from create game response\n- `wallet` (string, required): Detective's wallet public key\n- `starting_position` (number, required): Starting node ID (1-199)"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"game_pda\": \"GAME_STATE_PDA_ADDRESS\",\n    \"wallet\": \"YOUR_DETECTIVE_WALLET_PUBKEY\",\n    \"starting_position\": 26\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/api/game/join",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"game",
+										"join"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"body": "{\n    \"detective_index\": 1,\n    \"transaction\": \"TRANSACTION_SIGNATURE\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Game State",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/game/state?game_pda=GAME_STATE_PDA_ADDRESS",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"game",
+								"state"
+							],
+							"query": [
+								{
+									"key": "game_pda",
+									"value": "GAME_STATE_PDA_ADDRESS",
+									"description": "Game state PDA address"
+								}
+							]
+						},
+						"description": "Get the current state of a game.\n\n**Query Parameters:**\n- `game_pda` (string, required): Game state PDA address\n\n**Status Values:**\n- 0 = WaitingForPlayers\n- 1 = Active\n- 2 = MrXWins\n- 3 = DetectivesWin\n- 4 = Cancelled\n\n**Transport Values:**\n- 0 = Taxi\n- 1 = Bus\n- 2 = Underground\n- 3 = Ferry"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/game/state?game_pda=GAME_STATE_PDA_ADDRESS",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"game",
+										"state"
+									],
+									"query": [
+										{
+											"key": "game_pda",
+											"value": "GAME_STATE_PDA_ADDRESS"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"body": "{\n    \"game_id\": 1737923456789,\n    \"detective_positions\": [26, 29, 0],\n    \"current_turn\": 0,\n    \"round\": 1,\n    \"status\": 1,\n    \"mr_x_last_transport\": 0,\n    \"last_revealed_position\": 0,\n    \"detective_count\": 2,\n    \"max_detectives\": 3\n}"
+						}
+					]
+				}
+			],
+			"description": "Endpoints for managing game lifecycle"
+		},
+		{
+			"name": "Game Actions",
+			"item": [
+				{
+					"name": "Move Mr. X",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"game_pda\": \"GAME_STATE_PDA_ADDRESS\",\n    \"wallet\": \"YOUR_MR_X_WALLET_PUBKEY\",\n    \"encrypted_position\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16],\n    \"transport\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/game/move/mrx",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"game",
+								"move",
+								"mrx"
+							]
+						},
+						"description": "Move Mr. X to a new encrypted position.\n\n**Parameters:**\n- `game_pda` (string, required): Game state PDA address\n- `wallet` (string, required): Mr. X's wallet public key\n- `encrypted_position` (array[32], required): New encrypted position as 32 bytes\n- `transport` (number, required): Transport type used (0=Taxi, 1=Bus, 2=Underground, 3=Ferry)"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"game_pda\": \"GAME_STATE_PDA_ADDRESS\",\n    \"wallet\": \"YOUR_MR_X_WALLET_PUBKEY\",\n    \"encrypted_position\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16],\n    \"transport\": 0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/api/game/move/mrx",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"game",
+										"move",
+										"mrx"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"body": "{\n    \"success\": true,\n    \"transaction\": \"TRANSACTION_SIGNATURE\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Move Detective",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"game_pda\": \"GAME_STATE_PDA_ADDRESS\",\n    \"wallet\": \"YOUR_DETECTIVE_WALLET_PUBKEY\",\n    \"detective_index\": 1,\n    \"new_position\": 29,\n    \"transport\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/game/move/detective",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"game",
+								"move",
+								"detective"
+							]
+						},
+						"description": "Move a detective to a new position. The move must be to an adjacent node and use a valid transport type for that edge.\n\n**Parameters:**\n- `game_pda` (string, required): Game state PDA address\n- `wallet` (string, required): Detective's wallet public key\n- `detective_index` (number, required): Detective index (1, 2, or 3)\n- `new_position` (number, required): New node ID (1-199)\n- `transport` (number, required): Transport type (0=Taxi, 1=Bus, 2=Underground, 3=Ferry)"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"game_pda\": \"GAME_STATE_PDA_ADDRESS\",\n    \"wallet\": \"YOUR_DETECTIVE_WALLET_PUBKEY\",\n    \"detective_index\": 1,\n    \"new_position\": 29,\n    \"transport\": 0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/api/game/move/detective",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"game",
+										"move",
+										"detective"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"body": "{\n    \"success\": true,\n    \"transaction\": \"TRANSACTION_SIGNATURE\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Reveal Mr. X Position",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"game_pda\": \"GAME_STATE_PDA_ADDRESS\",\n    \"wallet\": \"YOUR_MR_X_WALLET_PUBKEY\",\n    \"revealed_position\": 13\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/game/reveal",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"game",
+								"reveal"
+							]
+						},
+						"description": "Mr. X reveals their position. This is called every N rounds (as specified in rounds_between_reveals when creating the game).\n\n**Parameters:**\n- `game_pda` (string, required): Game state PDA address\n- `wallet` (string, required): Mr. X's wallet public key\n- `revealed_position` (number, required): The position to reveal (node ID 1-199)"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"game_pda\": \"GAME_STATE_PDA_ADDRESS\",\n    \"wallet\": \"YOUR_MR_X_WALLET_PUBKEY\",\n    \"revealed_position\": 13\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/api/game/reveal",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"game",
+										"reveal"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"body": "{\n    \"success\": true,\n    \"transaction\": \"TRANSACTION_SIGNATURE\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Endpoints for game actions (moving players, revealing positions)"
+		},
+		{
+			"name": "Test Mode (Godot Web Export)",
+			"item": [
+				{
+					"name": "Create Game (Test)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"encrypted_position\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13],\n    \"max_detectives\": 3,\n    \"max_rounds\": 24\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/game/create-test",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"game",
+								"create-test"
+							]
+						},
+						"description": "Create game with server signing. Use when TEST_MODE or HACKATHON_DEMO. Server keypair (~/.config/solana/id.json) is Mr. X. No wallet needed."
+					}
+				},
+				{
+					"name": "Join Game (Test)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"game_pda\": \"GAME_STATE_PDA_ADDRESS\",\n    \"starting_position\": 26\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/game/join-test",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"game",
+								"join-test"
+							]
+						},
+						"description": "Join game as detective with server signing. No wallet needed."
+					}
+				},
+				{
+					"name": "Move Mr. X (Test)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"game_pda\": \"GAME_STATE_PDA_ADDRESS\",\n    \"encrypted_position\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16],\n    \"transport\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/game/move/mrx-test",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"game",
+								"move",
+								"mrx-test"
+							]
+						},
+						"description": "Move Mr. X with server signing. Use when TEST_MODE=true. No wallet needed."
+					}
+				},
+				{
+					"name": "Move Detective (Test)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"game_pda\": \"GAME_STATE_PDA_ADDRESS\",\n    \"detective_index\": 1,\n    \"new_position\": 29,\n    \"transport\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/game/move/detective-test",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"game",
+								"move",
+								"detective-test"
+							]
+						},
+						"description": "Move detective with server signing. Use when TEST_MODE=true. No wallet needed."
+					}
+				}
+			],
+			"description": "Test endpoints for Godot web export. Run with TEST_MODE=true. Server signs; wallet = ~/.config/solana/id.json."
+		},
+		{
+			"name": "Sign Intent Flow",
+			"item": [
+				{
+					"name": "Create Intent",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"wallet\": \"YOUR_WALLET_PUBKEY\",\n    \"action\": \"create_game\",\n    \"encrypted_position\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13],\n    \"max_detectives\": 3\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/game/intent",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"game",
+								"intent"
+							]
+						},
+						"description": "Step 1: Get message to sign. Client signs the returned `message` with Phantom signMessage, then POST to /api/game/create with intent_id + signature (base58)."
+					}
+				},
+				{
+					"name": "Move Intent",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"wallet\": \"YOUR_WALLET_PUBKEY\",\n    \"action\": \"move_mrx\",\n    \"game_pda\": \"GAME_STATE_PDA_ADDRESS\",\n    \"encrypted_position\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16],\n    \"transport\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/game/move/intent",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"game",
+								"move",
+								"intent"
+							]
+						},
+						"description": "Step 1 for moves: Get message to sign. Use action \"move_mrx\" or \"move_detective\". For move_detective, send detective_index, new_position, transport instead of encrypted_position. Then POST to /api/game/move/mrx or /api/game/move/detective with intent_id + signature."
+					}
+				},
+				{
+					"name": "Create Game (with signature)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"wallet\": \"YOUR_WALLET_PUBKEY\",\n    \"intent_id\": \"INTENT_ID_FROM_STEP_1\",\n    \"signature\": \"BASE58_SIGNATURE_FROM_PHANTOM\",\n    \"encrypted_position\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13],\n    \"max_detectives\": 3\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/game/create",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"game",
+								"create"
+							]
+						},
+						"description": "Step 3: After signing the intent message with Phantom, send intent_id + base58 signature. Server verifies and creates game; returns game_id, game_pda."
+					}
+				}
+			],
+			"description": "Sign-intent flow: client signs a message (e.g. Phantom signMessage), server verifies and submits the Solana tx."
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
